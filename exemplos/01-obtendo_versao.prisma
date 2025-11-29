@@ -1,0 +1,6 @@
+
+local mysql = inclua'mysql'
+
+imprima('informacao cliente mysql:', mysql.obt_cliente_info() );
+
+imprima('versao desta lib:', mysql._versao);

@@ -1,0 +1,29 @@
+//exemplo de conexao e abertura de banco de dados:
+
+inclua'mysql'
+
+
+funcao principal()                   
+  local host = 'localhost';
+  local user = 'root';
+  local senha = 'senha-do-servidor';//coloque sua senha do servidor mysql aqui entre aspas.  
+  local sock = '/opt/lampp/var/mysql/mysql.sock'; //arquivo socket unix.
+  local conexao, err = mysql.conecte(host,user,senha,nulo,nulo,sock);
+  
+  se err entao//se houver erro
+    imprima('Erro no mysql:', err);//imprima o erro
+    sis.saia(1);//retorna 1 e deixa a funcao principal finalizando o programa.
+  senao
+    local err = conexao:exec("CREATE DATABASE testedb");//note o uso dos dois pontos para método exec
+    se err entao 
+      imprima("Erro na execucao:", err, 'Enter para sair');
+      leia();
+      sis.saia(1);
+    senao
+      imprima("Banco de dados criado com sucesso no servidor MySql");
+    fim  
+  fim
+  
+  conexao:feche();//fecha a conexao.
+  retorne 0;//retorno ao sistema operacional
+fim

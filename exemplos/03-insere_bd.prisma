@@ -1,0 +1,59 @@
+//exemplo de conexao e abertura de banco de dados:
+
+inclua'mysql'
+
+
+funcao principal()
+  local host, user, senha, nome_bd = 'localhost','root','sua-senha','testedb';//multipla atribuicao
+  local sock_file = '/opt/lampp/var/mysql/mysql.sock';//caminho do socket no servidor.
+  local conexao, err = mysql.conecte(host,user,senha,nome_bd,nulo,sock_file);
+  tem_erro(conexao,err);//testando se há erro.  
+  err = conexao:exec("DROP TABLE IF EXISTS Carros"); //executa uma string de comando sql.
+  //para mais detalhes procure um tutorial mais completo da linguagem sql usada no mysql.
+  tem_erro(conexao,err);//testa novamente se há erro.
+  
+  //criando a tabela:
+  err= conexao:execute("CREATE TABLE Carros(Id INT, Nome TEXT, Preco INT)"); 
+  tem_erro(conexao,err);
+  
+  //inserindo dados:
+  err=conexao:exec("INSERT INTO Carros VALUES(1,'Audi',52642)");
+  tem_erro(conexao,err);
+  
+  err=conexao:exec("INSERT INTO Carros VALUES(2,'Mercedes',57127)");
+  tem_erro(conexao,err);
+  
+  err=conexao:exec("INSERT INTO Carros VALUES(3,'Skoda',9000)");
+  tem_erro(conexao,err);
+  
+  
+ err=conexao:exec("INSERT INTO Carros VALUES(4,'Volvo',29000)");
+ tem_erro(conexao,err);
+ 
+ err=conexao:exec("INSERT INTO Carros VALUES(5,'Bentley',350000)");
+ tem_erro(conexao,err);
+
+ err=conexao:exec("INSERT INTO Carros VALUES(6,'Citroen',21000)");
+ tem_erro(conexao,err);
+
+ err=conexao:exec("INSERT INTO Carros VALUES(7,'Hummer',41400)");
+ tem_erro(conexao,err);
+
+ conexao:exec("INSERT INTO Carros VALUES(8,'Volkswagen',21600)");
+ tem_erro(conexao,err);  
+ 
+ imprima('Tabela criada e dados inseridos com sucesso!');
+ conexao:feche();//fecha a conexao.
+ retorne 0;//retorno ao sistema operacional
+fim
+
+
+//funcao verifica se houve erro e fecha o programa se houver
+ funcao tem_erro(con,err)
+  se err entao 
+    con:feche();
+    imprima(err);
+    sis.saia(0);
+    leia();
+  fim
+fim

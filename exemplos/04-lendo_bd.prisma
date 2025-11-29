@@ -1,0 +1,44 @@
+//lendo a tabela Carros do banco de dados criado no ex_3 
+inclua'mysql' //incluindo biblioteca mysql 
+funcao principal()
+ local host, user, senha, nome_bd = 'localhost','root','senha','testedb';
+ local sock = '/opt/lampp/var/mysql/mysql.sock';
+ local con, err = mysql.conecte(host, user, senha, nome_bd,nulo,sock);
+ 
+ tem_erro(con,err);
+ //con recebe os metodos mysql, ao inves de usar msql.exec(con, 'str'); use:
+ err = con->exec("SELECT * FROM Carros");//se preferir use -> para acessar os metodos ao inves de :
+ tem_erro(con,err);
+
+ local resultado, err = con->obt_resultado();//pegando o resultado executado acima.
+ tem_erro(con,err);
+
+//se preferir use num_campos = msql.num_campos(resultado);//dá na mesma, ou siga o modelo objeto:
+ local num_campos = resultado->num_campos();//pegando o numero de campos na tabela Carros.
+
+ local lin;
+ imprima('-------------------\nseq. Carro     preco\n');
+ enquanto 1 inicio //pegando cada linha a partir do resultado.
+   lin = resultado->obt_linha();//lin é uma tabela prisma contendo os campos da linha lida 
+   se lin entao //se linha nao for nulo.     
+     para i=1, num_campos inicio imprimaf("%s    ", lin[i]) fim;
+     poe'';//para imprimir uma linha em branco no terminal.
+   senao
+     quebre; //quebra o laco enquanto...
+   fim
+ fim//fim enquanto
+ resultado->feche();//liberando o retorno de leitura mysql.
+ con->feche(); //liberando a conexao mysql.
+ retorne 0;
+fim //fim funcao principal();
+
+
+//funcao para saida de erro caso houver.
+funcao tem_erro(con,err)
+  se err entao 
+    con->feche();
+    imprima(err);
+    leia();
+    sis.saia(1);
+  fim
+fim

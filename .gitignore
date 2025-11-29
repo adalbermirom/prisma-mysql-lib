@@ -1,0 +1,21 @@
+# Arquivos e diretórios gerados pelo processo de build (CMake)
+# Isso é essencial para não sujar o repositório.
+/build/
+/dist/
+*.o
+*.so
+*.dll
+*.a
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# Arquivos de saída final que devem ser gerados pelo usuário, não versionados
+/bin32/
+/bin64/
+/exemplos/libmysql1.0.so
+
+# Arquivos temporários ou específicos do ambiente
+*.log
+*.swp
